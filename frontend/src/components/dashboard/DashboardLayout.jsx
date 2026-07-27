@@ -1,0 +1,124 @@
+import React, { useState } from 'react';
+import { NavLink, Outlet, Link } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  UtensilsCrossed,
+  ChefHat,
+  PhoneCall,
+  Settings as SettingsIcon,
+  Mic,
+  Menu as MenuIcon,
+  X,
+  LogOut,
+} from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { useAuth } from '@/context/AuthContext.jsx';
+
+const navItems = [
+  { to: '/dashboard', label: 'Overview', icon: LayoutDashboard, end: true },
+  { to: '/dashboard/menu', label: 'Menu & Inventory', icon: UtensilsCrossed },
+  { to: '/dashboard/kitchen', label: 'Kitchen Display', icon: ChefHat },
+  { to: '/dashboard/calls', label: 'Call Logs', icon: PhoneCall },
+  { to: '/dashboard/settings', label: 'AI Settings', icon: SettingsIcon },
+];
+
+function SidebarContent({ onNavigate }) {
+  const { user, logout } = useAuth();
+
+  return (
+    <div className="flex h-full flex-col">
+      <Link to="/" className="flex items-center gap-2 px-5 py-5">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10 text-accent">
+          <Mic className="h-4 w-4" />
+        </div>
+        <span className="text-base font-semibold text-stone-100">VOZ AI</span>
+      </Link>
+
+      <nav className="flex-1 space-y-1 px-3">
+        {navItems.map((item) => (
+          <NavLink
+            key={item.to}
+            to={item.to}
+            end={item.end}
+            onClick={onNavigate}
+            className={({ isActive }) =>
+              cn(
+                'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                isActive
+                  ? 'bg-accent/10 text-accent'
+                  : 'text-stone-400 hover:bg-white/5 hover:text-stone-100'
+              )
+            }
+          >
+            <item.icon className="h-4 w-4 shrink-0" />
+            {item.label}
+          </NavLink>
+        ))}
+      </nav>
+
+      <div className="border-t border-border p-3">
+        <div className="flex items-center gap-3 rounded-lg px-2 py-2">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/5 text-xs font-semibold text-stone-200">
+            {user?.restaurantName?.[0] ?? 'V'}
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-stone-100">{user?.restaurantName}</p>
+            <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
+          </div>
+          <button
+            onClick={logout}
+            className="rounded-md p-1.5 text-muted-foreground hover:bg-white/5 hover:text-white"
+            title="Log out"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function DashboardLayout() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <div className="min-h-screen bg-base">
+      {/* Desktop sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-border bg-base-soft lg:block">
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile sidebar */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 lg:hidden">
+          <div className="absolute inset-0 bg-black/70" onClick={() => setMobileOpen(false)} />
+          <aside className="absolute inset-y-0 left-0 w-64 border-r border-border bg-base-soft">
+            <button
+              onClick={() => setMobileOpen(false)}
+              className="absolute right-3 top-5 rounded-md p-1.5 text-muted-foreground hover:bg-white/5"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <SidebarContent onNavigate={() => setMobileOpen(false)} />
+          </aside>
+        </div>
+      )}
+
+      <div className="lg:pl-64">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-border bg-base/80 px-4 backdrop-blur lg:hidden">
+          <button
+            onClick={() => setMobileOpen(true)}
+            className="rounded-md p-1.5 text-stone-300 hover:bg-white/5"
+          >
+            <MenuIcon className="h-5 w-5" />
+          </button>
+          <span className="text-sm font-medium text-stone-100">VOZ AI</span>
+        </header>
+
+        <main className="p-4 sm:p-6 lg:p-8">
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

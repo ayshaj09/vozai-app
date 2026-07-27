@@ -1,0 +1,56 @@
+import React, { useState } from 'react';
+import { Inbox, Flame, PackageCheck } from 'lucide-react';
+import OrderCard from '@/components/dashboard/OrderCard.jsx';
+import { orders as initialOrders } from '@/lib/dummyData.js';
+
+const columns = [
+  { key: 'new', title: 'New Orders', icon: Inbox },
+  { key: 'preparing', title: 'Preparing', icon: Flame },
+  { key: 'completed', title: 'Ready for Pickup', icon: PackageCheck },
+];
+
+export default function Kitchen() {
+  const [orders, setOrders] = useState(initialOrders);
+
+  const advance = (id, status) => {
+    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-xl font-semibold text-stone-100">Kitchen Display System</h1>
+        <p className="text-sm text-muted-foreground">
+          Orders transcribed by VOZ AI, sorted by stage.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        {columns.map((col) => {
+          const columnOrders = orders.filter((o) => o.status === col.key);
+          return (
+            <div key={col.key} className="flex flex-col gap-3 rounded-2xl border border-border bg-base-soft/50 p-3">
+              <div className="flex items-center justify-between px-1">
+                <div className="flex items-center gap-2 text-sm font-medium text-stone-200">
+                  <col.icon className="h-4 w-4 text-accent" />
+                  {col.title}
+                </div>
+                <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-muted-foreground">
+                  {columnOrders.length}
+                </span>
+              </div>
+              <div className="flex flex-col gap-3">
+                {columnOrders.map((order) => (
+                  <OrderCard key={order.id} order={order} onAdvance={advance} />
+                ))}
+                {columnOrders.length === 0 && (
+                  <p className="py-8 text-center text-xs text-muted-foreground">No orders here.</p>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
