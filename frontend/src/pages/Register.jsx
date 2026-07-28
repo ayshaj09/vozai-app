@@ -17,11 +17,17 @@ export default function Register() {
   });
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const [formError, setFormError] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await register(form);
-    navigate('/dashboard');
+    setFormError(null);
+    try {
+      await register(form);
+      navigate('/dashboard');
+    } catch (err) {
+      setFormError(err.message);
+    }
   };
 
   return (
@@ -78,6 +84,11 @@ export default function Register() {
                 required
               />
             </div>
+            {formError && (
+              <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+                {formError}
+              </p>
+            )}
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? 'Creating account…' : 'Create account'}
               <ArrowRight className="h-4 w-4" />

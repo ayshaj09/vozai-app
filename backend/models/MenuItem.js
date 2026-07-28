@@ -31,10 +31,17 @@ const menuItemSchema = new mongoose.Schema(
       required: [true, 'Price is required'],
       min: [0, 'Price cannot be negative'],
     },
+    // Free-text, per-restaurant category -- was previously a fixed 5-value
+    // enum, which fit one demo pizzeria but doesn't fit a platform serving
+    // arbitrary restaurant types (a pizzeria wants "Pizza" as its own
+    // category; a sushi restaurant shouldn't be forced into "Mains"). The
+    // dashboard now derives its category tabs/select from whatever values
+    // actually exist on a given restaurant's menu items instead of a
+    // hardcoded list.
     category: {
       type: String,
       required: true,
-      enum: ['Appetizers', 'Mains', 'Sides', 'Beverages', 'Desserts'],
+      trim: true,
     },
     isAvailable: {
       type: Boolean,
@@ -43,6 +50,21 @@ const menuItemSchema = new mongoose.Schema(
     modifiers: {
       type: [modifierSchema],
       default: [],
+    },
+    // Flavor/size variant support (e.g. "Pepperoni Pizza" in Small/Medium/
+    // Large). Both optional/additive -- existing flat, single-size items
+    // (and existing seed data) leave these blank and behave exactly as
+    // before. Items sharing the same variantGroup + category represent
+    // size options of the same flavor.
+    variantGroup: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    size: {
+      type: String,
+      trim: true,
+      default: '',
     },
   },
   { timestamps: true }

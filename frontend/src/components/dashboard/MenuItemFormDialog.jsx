@@ -12,23 +12,24 @@ import {
 import { Button } from '@/components/ui/button.jsx';
 import { Input } from '@/components/ui/input.jsx';
 import { Textarea } from '@/components/ui/textarea.jsx';
-import { Select } from '@/components/ui/select.jsx';
-import { menuCategories } from '@/lib/dummyData.js';
 
-const emptyItem = {
-  name: '',
-  description: '',
-  price: '',
-  category: menuCategories[0],
-  isAvailable: true,
-  modifiers: [],
-};
+function emptyItem(defaultCategory) {
+  return {
+    name: '',
+    description: '',
+    price: '',
+    category: defaultCategory || '',
+    isAvailable: true,
+    modifiers: [],
+  };
+}
 
-export default function MenuItemFormDialog({ open, onOpenChange, item, onSave }) {
-  const [form, setForm] = useState(emptyItem);
+export default function MenuItemFormDialog({ open, onOpenChange, item, categories = [], onSave }) {
+  const [form, setForm] = useState(() => emptyItem(categories[0]));
 
   useEffect(() => {
-    setForm(item ? { ...item } : emptyItem);
+    setForm(item ? { ...item } : emptyItem(categories[0]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item, open]);
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
@@ -100,15 +101,40 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, onSave })
               </div>
               <div className="space-y-1.5">
                 <label className="text-xs font-medium text-stone-400">Category</label>
-                <Select value={form.category} onChange={update('category')}>
-                  {menuCategories.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
+                <Input
+                  list="menu-category-options"
+                  value={form.category}
+                  onChange={update('category')}
+                  placeholder="Pizza"
+                  required
+                />
+                <datalist id="menu-category-options">
+                  {categories.map((cat) => (
+                    <option key={cat} value={cat} />
                   ))}
-                </Select>
+                </datalist>
               </div>
             </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-stone-400">Flavor/variant group (optional)</label>
+                <Input
+                  value={form.variantGroup || ''}
+                  onChange={update('variantGroup')}
+                  placeholder="Pepperoni Pizza"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-stone-400">Size (optional)</label>
+                <Input value={form.size || ''} onChange={update('size')} placeholder="Large" />
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              For items that come in multiple sizes/flavors (e.g. a pizza in Small/Medium/Large),
+              create one menu item per size and give them the same flavor/variant group -- the
+              voice agent will ask the caller which size they want.
+            </p>
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">

@@ -7,15 +7,44 @@ import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '@
 import { Button } from '@/components/ui/button.jsx';
 import StatusBadge from '@/components/dashboard/StatusBadge.jsx';
 import TranscriptDrawer from '@/components/dashboard/TranscriptDrawer.jsx';
-import { callLogs } from '@/lib/dummyData.js';
+import api from '@/lib/api';
 import { formatCurrency, formatDuration, formatClockTime } from '@/lib/utils';
 
 export default function Calls() {
   const location = useLocation();
+  const [callLogs, setCallLogs] = useState([]);
+  const [loadError, setLoadError] = useState(null);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [selectedCall, setSelectedCall] = useState(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        // CallLog has no orderTotal of its own (only Order does, linked via
+        // callLogId) -- fetch both and join client-side so the table can
+        // still show a per-call total, same as before.
+        const [callsRes, ordersRes] = await Promise.all([api.get('/calls'), api.get('/orders')]);
+        if (cancelled) return;
+        const totalByCallLogId = new Map(
+          ordersRes.data.filter((o) => o.callLogId).map((o) => [o.callLogId, o.totalAmount])
+        );
+        const normalized = callsRes.data.map((call) => ({
+          ...call,
+          id: call._id,
+          orderTotal: totalByCallLogId.get(call._id) || 0,
+        }));
+        setCallLogs(normalized);
+      } catch (err) {
+        if (!cancelled) setLoadError(err?.response?.data?.message || 'Could not load call logs.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const openCallId = location.state?.openCallId;
@@ -26,15 +55,15 @@ export default function Calls() {
         setDrawerOpen(true);
       }
     }
-  }, [location.state]);
+  }, [location.state, callLogs]);
 
   const filtered = useMemo(() => {
     return callLogs.filter((call) => {
-      const matchesSearch = call.customerPhone.toLowerCase().includes(search.toLowerCase());
+      const matchesSearch = (call.customerPhone || '').toLowerCase().includes(search.toLowerCase());
       const matchesStatus = statusFilter === 'all' || call.status === statusFilter;
       return matchesSearch && matchesStatus;
     });
-  }, [search, statusFilter]);
+  }, [callLogs, search, statusFilter]);
 
   const openCall = (call) => {
     setSelectedCall(call);
@@ -47,6 +76,12 @@ export default function Calls() {
         <h1 className="text-xl font-semibold text-stone-100">Call Logs &amp; Transcripts</h1>
         <p className="text-sm text-muted-foreground">Every call VOZ AI has handled for your line.</p>
       </div>
+
+      {loadError && (
+        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+          {loadError}
+        </p>
+      )}
 
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">

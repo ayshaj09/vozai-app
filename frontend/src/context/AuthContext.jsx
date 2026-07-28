@@ -3,22 +3,6 @@ import api from '@/lib/api';
 
 const AuthContext = createContext(null);
 
-const DEMO_USER = {
-  id: 'demo-user',
-  name: 'Amara Torres',
-  email: 'owner@bellafiamma.com',
-  restaurantName: 'Bella Fiamma Pizzeria',
-  phone: '+1 (415) 555-0134',
-  fallbackHumanPhone: '+1 (415) 555-0199',
-  twilioForwardingNumber: '+1 (415) 555-0100',
-  aiPromptSettings: {
-    systemPrompt:
-      'You are the VOZ AI voice agent for Bella Fiamma Pizzeria. Always ask if they want to add a beverage for $2. Confirm the full order before ending the call.',
-    upsellEnabled: true,
-    confidenceThreshold: 0.6,
-  },
-};
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
     const cached = localStorage.getItem('vozai_user');
@@ -41,11 +25,13 @@ export function AuthProvider({ children }) {
       persist(data.user, data.token);
       return data.user;
     } catch (err) {
-      // Fall back to a local demo session if the backend isn't reachable yet,
-      // so the UI stays explorable without a live API.
-      persist(DEMO_USER, 'demo-token');
-      setError(err?.response?.data?.message || null);
-      return DEMO_USER;
+      // Surface the real failure instead of silently "succeeding" with a
+      // fake demo user -- that fallback was masking real connection/auth
+      // problems (wrong API URL, expired token, server down) behind what
+      // looked like a normal login.
+      const message = err?.response?.data?.message || 'Could not sign in. Please try again.';
+      setError(message);
+      throw new Error(message);
     } finally {
       setLoading(false);
     }
@@ -59,9 +45,9 @@ export function AuthProvider({ children }) {
       persist(data.user, data.token);
       return data.user;
     } catch (err) {
-      persist({ ...DEMO_USER, ...payload }, 'demo-token');
-      setError(err?.response?.data?.message || null);
-      return DEMO_USER;
+      const message = err?.response?.data?.message || 'Could not create your account. Please try again.';
+      setError(message);
+      throw new Error(message);
     } finally {
       setLoading(false);
     }

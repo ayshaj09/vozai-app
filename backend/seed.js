@@ -5,6 +5,7 @@ const User = require('./models/User');
 const MenuItem = require('./models/MenuItem');
 const CallLog = require('./models/CallLog');
 const Order = require('./models/Order');
+const Customer = require('./models/Customer');
 
 async function seed() {
   await connectDB();
@@ -14,6 +15,7 @@ async function seed() {
     MenuItem.deleteMany({}),
     CallLog.deleteMany({}),
     Order.deleteMany({}),
+    Customer.deleteMany({}),
   ]);
 
   const passwordHash = await bcrypt.hash('password123', 10);
@@ -63,15 +65,6 @@ async function seed() {
         { name: 'Extra Cheese', priceDelta: 1.5 },
         { name: 'Gluten-Free Crust', priceDelta: 2.5 },
       ],
-    },
-    {
-      restaurantId: owner._id,
-      name: 'Pepperoni Pizza',
-      description: 'Classic pepperoni, mozzarella, house tomato sauce.',
-      price: 15.5,
-      category: 'Mains',
-      isAvailable: true,
-      modifiers: [{ name: 'Extra Cheese', priceDelta: 1.5 }],
     },
     {
       restaurantId: owner._id,
@@ -136,10 +129,53 @@ async function seed() {
       isAvailable: true,
       modifiers: [],
     },
+    // Flavor/size variants (see MenuItem.js's variantGroup/size fields) --
+    // three sizes of the same flavor, matching how the voice agent's
+    // menu_logic.resolve_menu_item disambiguates "pepperoni pizza" (no size)
+    // vs. "small pepperoni pizza" (fully specified).
+    {
+      restaurantId: owner._id,
+      name: 'Small Pepperoni Pizza',
+      description: 'Classic pepperoni, mozzarella, house tomato sauce.',
+      price: 10.99,
+      category: 'Mains',
+      isAvailable: true,
+      modifiers: [{ name: 'Extra Cheese', priceDelta: 1.5 }],
+      variantGroup: 'Pepperoni Pizza',
+      size: 'Small',
+    },
+    {
+      restaurantId: owner._id,
+      name: 'Medium Pepperoni Pizza',
+      description: 'Classic pepperoni, mozzarella, house tomato sauce.',
+      price: 12.99,
+      category: 'Mains',
+      isAvailable: true,
+      modifiers: [{ name: 'Extra Cheese', priceDelta: 1.5 }],
+      variantGroup: 'Pepperoni Pizza',
+      size: 'Medium',
+    },
+    {
+      restaurantId: owner._id,
+      name: 'Large Pepperoni Pizza',
+      description: 'Classic pepperoni, mozzarella, house tomato sauce.',
+      price: 14.99,
+      category: 'Mains',
+      isAvailable: true,
+      modifiers: [{ name: 'Extra Cheese', priceDelta: 1.5 }],
+      variantGroup: 'Pepperoni Pizza',
+      size: 'Large',
+    },
   ]);
 
   const marherita = menuItems.find((m) => m.name === 'Margherita Pizza');
-  const pepperoni = menuItems.find((m) => m.name === 'Pepperoni Pizza');
+  // The seeded demo call/order below is for a LARGE pepperoni pizza
+  // specifically (matches the transcript text) -- there's no bare
+  // "Pepperoni Pizza" item anymore now that it's a Small/Medium/Large
+  // variant group (see above); using the flat name would collide with the
+  // variant group and confuse menu_logic.resolve_menu_item's exact-name-match
+  // check, which runs before size-based disambiguation.
+  const pepperoni = menuItems.find((m) => m.name === 'Large Pepperoni Pizza');
   const fries = menuItems.find((m) => m.name === 'Truffle Fries');
   const pellegrino = menuItems.find((m) => m.name === 'San Pellegrino');
 
@@ -154,7 +190,7 @@ async function seed() {
       { role: 'customer', text: "Hi, can I get a large pepperoni pizza and truffle fries?", timestampSeconds: 4 },
       { role: 'agent', text: "Absolutely — one pepperoni pizza and truffle fries. Want to add a beverage for $2?", timestampSeconds: 9 },
       { role: 'customer', text: "Sure, add a San Pellegrino. No onions on the pizza please.", timestampSeconds: 14 },
-      { role: 'agent', text: "Got it, no onions, extra sauce on the side. Your total is $27.00, ready in about 20 minutes.", timestampSeconds: 20 },
+      { role: 'agent', text: "Got it, no onions, extra sauce on the side. Your total is $26.49, ready in about 20 minutes.", timestampSeconds: 20 },
     ],
   });
 
@@ -182,15 +218,23 @@ async function seed() {
     ],
   });
 
+  await Customer.create({
+    restaurantId: owner._id,
+    phone: '+1 (628) 555-0192',
+    name: 'Jordan Lee',
+    address: '482 Valencia St, San Francisco',
+  });
+
   await Order.create({
     restaurantId: owner._id,
+    customerPhone: '+1 (628) 555-0192',
     callLogId: call1._id,
     items: [
       {
         menuItemId: pepperoni._id,
-        name: 'Pepperoni Pizza',
+        name: 'Large Pepperoni Pizza',
         quantity: 1,
-        unitPrice: 15.5,
+        unitPrice: 14.99,
         modifiers: [],
         specialInstructions: 'No onions, extra sauce on side',
       },
@@ -211,12 +255,13 @@ async function seed() {
         specialInstructions: '',
       },
     ],
-    totalAmount: 27.0,
+    totalAmount: 26.49,
     status: 'preparing',
   });
 
   await Order.create({
     restaurantId: owner._id,
+    customerPhone: '+1 (510) 555-0147',
     items: [
       {
         menuItemId: marherita._id,
@@ -233,6 +278,7 @@ async function seed() {
 
   await Order.create({
     restaurantId: owner._id,
+    customerPhone: '+1 (415) 555-0177',
     items: [
       {
         menuItemId: fries._id,

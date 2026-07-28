@@ -5,14 +5,8 @@ const Order = require('../models/Order');
 // @desc    Ingest a completed call from the Python LiveKit voice agent:
 //          saves the call transcript and, if an order was placed, the order too.
 // @route   POST /api/webhooks/livekit-call-end
-// @access  Public (should be secured with a shared secret in production)
+// @access  Private (requireAgentSecret -- see webhookRoutes.js)
 const handleLiveKitCallEnd = asyncHandler(async (req, res) => {
-  const webhookSecret = req.headers['x-webhook-secret'];
-  if (process.env.LIVEKIT_WEBHOOK_SECRET && webhookSecret !== process.env.LIVEKIT_WEBHOOK_SECRET) {
-    res.status(401);
-    throw new Error('Invalid webhook secret');
-  }
-
   const {
     restaurantId,
     customerPhone,
@@ -41,6 +35,7 @@ const handleLiveKitCallEnd = asyncHandler(async (req, res) => {
   if (order && Array.isArray(order.items) && order.items.length > 0) {
     createdOrder = await Order.create({
       restaurantId,
+      customerPhone,
       callLogId: callLog._id,
       items: order.items,
       totalAmount: order.totalAmount,

@@ -37,6 +37,15 @@ const orderSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
+    // Denormalized from CallLog so favorite-item/last-order/order-status
+    // lookups (used by the voice agent's recall hooks) don't need to join
+    // through callLogId on every request -- mirrors the old SQLite
+    // order_history.phone_number column.
+    customerPhone: {
+      type: String,
+      trim: true,
+      index: true,
+    },
     callLogId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'CallLog',
@@ -59,5 +68,9 @@ const orderSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Query shape every recall-hook / agent-facing read needs: "this
+// restaurant's most recent orders for this phone number".
+orderSchema.index({ restaurantId: 1, customerPhone: 1, createdAt: -1 });
 
 module.exports = mongoose.model('Order', orderSchema);

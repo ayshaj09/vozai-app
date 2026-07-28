@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Inbox, Flame, PackageCheck } from 'lucide-react';
 import OrderCard from '@/components/dashboard/OrderCard.jsx';
-import { orders as initialOrders } from '@/lib/dummyData.js';
+import api from '@/lib/api';
 
 const columns = [
   { key: 'new', title: 'New Orders', icon: Inbox },
@@ -10,10 +10,27 @@ const columns = [
 ];
 
 export default function Kitchen() {
-  const [orders, setOrders] = useState(initialOrders);
+  const [orders, setOrders] = useState([]);
+  const [loadError, setLoadError] = useState(null);
 
-  const advance = (id, status) => {
-    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await api.get('/orders');
+        if (!cancelled) setOrders(data.map((o) => ({ ...o, id: o._id })));
+      } catch (err) {
+        if (!cancelled) setLoadError(err?.response?.data?.message || 'Could not load orders.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const advance = async (id, status) => {
+    const { data } = await api.patch(`/orders/${id}/status`, { status });
+    setOrders((prev) => prev.map((o) => (o.id === id ? { ...data, id: data._id } : o)));
   };
 
   return (
@@ -24,6 +41,12 @@ export default function Kitchen() {
           Orders transcribed by VOZ AI, sorted by stage.
         </p>
       </div>
+
+      {loadError && (
+        <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+          {loadError}
+        </p>
+      )}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {columns.map((col) => {

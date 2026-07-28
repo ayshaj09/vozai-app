@@ -10,11 +10,17 @@ export default function Login() {
   const { login, loading } = useAuth();
   const [email, setEmail] = useState('owner@bellafiamma.com');
   const [password, setPassword] = useState('password123');
+  const [formError, setFormError] = useState(null);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await login(email, password);
-    navigate('/dashboard');
+    setFormError(null);
+    try {
+      await login(email, password);
+      navigate('/dashboard');
+    } catch (err) {
+      setFormError(err.message);
+    }
   };
 
   return (
@@ -54,6 +60,11 @@ export default function Login() {
                 required
               />
             </div>
+            {formError && (
+              <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+                {formError}
+              </p>
+            )}
             <Button type="submit" className="w-full" disabled={loading}>
               {loading ? 'Signing in…' : 'Sign in'}
               <ArrowRight className="h-4 w-4" />
