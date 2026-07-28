@@ -3,6 +3,8 @@ const asyncHandler = require('../middleware/asyncHandler');
 const MenuItem = require('../models/MenuItem');
 const Customer = require('../models/Customer');
 const Order = require('../models/Order');
+const User = require('../models/User');
+const CallLog = require('../models/CallLog');
 
 // Routes in this controller are called by the Python voice agent as a
 // service client (no logged-in admin session, so no req.user) -- every
@@ -17,6 +19,33 @@ function requireRestaurantId(req, res) {
   }
   return restaurantId;
 }
+
+// @desc    List every registered restaurant (id + display name) -- used by
+//          the voice agent's dev/testing simulator (web/index.html) to
+//          populate a "which restaurant is this test call for" dropdown.
+//          Intentionally not restaurantId-scoped (unlike every other route
+//          in this controller): there's no tenant to scope it to yet, this
+//          IS the list of tenants. Still behind requireAgentSecret -- only
+//          server-to-server callers (web_server.py) ever see this, never
+//          the browser directly, and it exposes only names/ids, not
+//          anything sensitive.
+// @route   GET /api/agent/restaurants
+// @access  Private (requireAgentSecret)
+const listRestaurantsForAgent = asyncHandler(async (req, res) => {
+  const restaurants = await User.find({}, 'restaurantName').sort({ restaurantName: 1 });
+  res.json(restaurants.map((r) => ({ id: r._id, name: r.restaurantName })));
+});
+
+// @desc    A single restaurant's display name -- used to greet callers as
+//          the correct restaurant (the voice agent's system prompt is
+//          built per-call from this, not a hardcoded name).
+// @route   GET /api/agent/restaurant?restaurantId=
+// @access  Private (requireAgentSecret)
+const getRestaurantForAgent = asyncHandler(async (req, res) => {
+  const restaurantId = requireRestaurantId(req, res);
+  const restaurant = await User.findById(restaurantId, 'restaurantName');
+  res.json(restaurant ? { id: restaurant._id, name: restaurant.restaurantName } : null);
+});
 
 // @desc    In-stock menu, including flavor/size variants, for the voice agent
 // @route   GET /api/agent/menu?restaurantId=
@@ -161,11 +190,40 @@ const getOrderStatusForAgent = asyncHandler(async (req, res) => {
   res.json(order || null);
 });
 
+// @desc    Backfill duration/transcript onto a CallLog created earlier in
+//          the same call by the /webhooks/livekit-call-end webhook (which
+//          posts as soon as an order is finalized, with an empty transcript,
+//          so the order is durable even if the call/worker drops right
+//          after -- see voz_api_client.py's module docstring). Called once,
+//          at true call end, only for calls that placed an order; calls
+//          that never placed one get a fresh CallLog from the webhook
+//          instead, with the full transcript already attached.
+// @route   PATCH /api/agent/call/:id
+// @access  Private (requireAgentSecret)
+const updateCallLogForAgent = asyncHandler(async (req, res) => {
+  const restaurantId = requireRestaurantId(req, res);
+  const { durationSeconds, transcript } = req.body;
+
+  const callLog = await CallLog.findOneAndUpdate(
+    { _id: req.params.id, restaurantId },
+    { $set: { durationSeconds, transcript } },
+    { new: true }
+  );
+  if (!callLog) {
+    res.status(404);
+    throw new Error('Call log not found for this restaurant');
+  }
+  res.json(callLog);
+});
+
 module.exports = {
+  listRestaurantsForAgent,
+  getRestaurantForAgent,
   getMenuForAgent,
   getCustomerForAgent,
   upsertCustomerForAgent,
   getLastOrderForAgent,
   getFavoriteItemForAgent,
   getOrderStatusForAgent,
+  updateCallLogForAgent,
 };
