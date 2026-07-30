@@ -19,7 +19,7 @@ const TableBody = React.forwardRef(({ className, ...props }, ref) => (
 TableBody.displayName = 'TableBody';
 
 const TableRow = React.forwardRef(({ className, ...props }, ref) => (
-  <tr ref={ref} className={cn('transition-colors hover:bg-white/[0.03]', className)} {...props} />
+  <tr ref={ref} className={cn('transition-colors hover:bg-black/[0.025]', className)} {...props} />
 ));
 TableRow.displayName = 'TableRow';
 
@@ -36,7 +36,7 @@ const TableHead = React.forwardRef(({ className, ...props }, ref) => (
 TableHead.displayName = 'TableHead';
 
 const TableCell = React.forwardRef(({ className, ...props }, ref) => (
-  <td ref={ref} className={cn('px-4 py-3 align-middle text-stone-200', className)} {...props} />
+  <td ref={ref} className={cn('px-4 py-3 align-middle text-slate-700', className)} {...props} />
 ));
 TableCell.displayName = 'TableCell';
 

@@ -73,7 +73,7 @@ export default function Calls() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-stone-100">Call Logs &amp; Transcripts</h1>
+        <h1 className="text-xl font-semibold text-slate-900">Call Logs &amp; Transcripts</h1>
         <p className="text-sm text-muted-foreground">Every call VOZ AI has handled for your line.</p>
       </div>
 
@@ -116,7 +116,7 @@ export default function Calls() {
           <TableBody>
             {filtered.map((call) => (
               <TableRow key={call.id}>
-                <TableCell className="whitespace-nowrap text-stone-400">
+                <TableCell className="whitespace-nowrap text-slate-500">
                   {formatClockTime(call.createdAt)}
                 </TableCell>
                 <TableCell className="font-mono text-xs sm:text-sm">{call.customerPhone}</TableCell>

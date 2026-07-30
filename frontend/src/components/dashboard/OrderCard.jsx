@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card.jsx';
 import { Button } from '@/components/ui/button.jsx';
+import StatusBadge from '@/components/dashboard/StatusBadge.jsx';
 import OrderTimer from '@/components/dashboard/OrderTimer.jsx';
 import { formatCurrency } from '@/lib/utils';
 
@@ -16,8 +17,11 @@ export default function OrderCard({ order, onAdvance }) {
       <CardContent className="p-4">
         <div className="flex items-start justify-between">
           <div>
-            <p className="text-sm font-semibold text-stone-100">Order #{order.id.slice(-4).toUpperCase()}</p>
+            <p className="text-sm font-semibold text-slate-900">Order #{order.id.slice(-4).toUpperCase()}</p>
             <p className="font-mono text-xs text-muted-foreground">{order.customerPhone}</p>
+            <div className="mt-1.5">
+              <StatusBadge status={order.status} />
+            </div>
           </div>
           <OrderTimer since={order.createdAt} />
         </div>
@@ -26,7 +30,7 @@ export default function OrderCard({ order, onAdvance }) {
           {order.items.map((item, idx) => (
             <li key={idx} className="text-sm">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="text-stone-200">
+                <span className="text-slate-700">
                   {item.quantity}× {item.name}
                 </span>
                 <span className="shrink-0 text-xs text-muted-foreground">
@@ -46,7 +50,7 @@ export default function OrderCard({ order, onAdvance }) {
         </ul>
 
         <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
-          <span className="text-sm font-semibold text-stone-100">{formatCurrency(order.totalAmount)}</span>
+          <span className="text-sm font-semibold text-slate-900">{formatCurrency(order.totalAmount)}</span>
           {upcoming && (
             <Button size="sm" variant={upcoming === 'completed' ? 'default' : 'secondary'} onClick={() => onAdvance(order.id, upcoming)}>
               {upcoming === 'completed' ? <CheckCircle2 className="h-3.5 w-3.5" /> : <ArrowRight className="h-3.5 w-3.5" />}

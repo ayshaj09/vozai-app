@@ -3,15 +3,15 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
         default: 'bg-accent text-accent-foreground hover:bg-accent/90 shadow-glow',
-        secondary: 'bg-card border border-border text-stone-100 hover:bg-white/5',
-        outline: 'border border-border bg-transparent text-stone-200 hover:bg-white/5',
-        ghost: 'bg-transparent text-stone-300 hover:bg-white/5 hover:text-white',
-        destructive: 'bg-red-500/10 text-red-400 border border-red-500/30 hover:bg-red-500/20',
+        secondary: 'bg-white border border-border text-slate-900 hover:bg-slate-50',
+        outline: 'border border-border bg-transparent text-slate-700 hover:bg-black/5',
+        ghost: 'bg-transparent text-slate-600 hover:bg-black/5 hover:text-slate-900',
+        destructive: 'bg-red-500/10 text-red-500 border border-red-500/30 hover:bg-red-500/20',
         link: 'text-accent underline-offset-4 hover:underline',
       },
       size: {

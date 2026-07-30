@@ -6,23 +6,28 @@ export default {
     extend: {
       colors: {
         base: {
-          DEFAULT: '#0A0908',
-          soft: '#121110',
-          raised: '#181614',
+          DEFAULT: '#F8FAFC',
+          soft: '#FFFFFF',
+          raised: '#FFFFFF',
         },
         border: {
-          DEFAULT: '#2A2622',
+          DEFAULT: '#E1E9F7',
         },
         accent: {
-          DEFAULT: '#FF6A34',
-          soft: '#FF6A3422',
-          foreground: '#1A0800',
+          DEFAULT: 'rgb(214 68 239 / 78%)',
+          soft: 'rgb(214 68 239 / 10%)',
+          foreground: '#FFFFFF',
         },
         muted: {
-          DEFAULT: '#A8A29E',
-          foreground: '#78716C',
+          DEFAULT: '#93A2BC',
+          foreground: '#64748B',
         },
-        card: '#151210',
+        card: '#FFFFFF',
+        navy: {
+          DEFAULT: '#0A1730',
+          soft: '#12234A',
+          border: '#23366A',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -33,7 +38,7 @@ export default {
         '2xl': '1.25rem',
       },
       boxShadow: {
-        glow: '0 0 0 1px #FF6A3440, 0 0 28px 0 #FF6A3433',
+        glow: '0 0 0 1px rgb(214 68 239 / 24%), 0 0 24px 0 rgb(214 68 239 / 30%)',
       },
       keyframes: {
         'pulse-slow': {

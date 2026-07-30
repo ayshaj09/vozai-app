@@ -45,8 +45,8 @@ export default function TranscriptDrawer({ open, onOpenChange, call }) {
                         className={cn(
                           'rounded-2xl px-3.5 py-2 text-sm leading-relaxed',
                           isAgent
-                            ? 'rounded-tl-sm border border-border bg-base-soft text-stone-200'
-                            : 'rounded-tr-sm bg-accent/15 text-stone-100'
+                            ? 'rounded-tl-sm border border-border bg-slate-50 text-slate-700'
+                            : 'rounded-tr-sm bg-accent/10 text-slate-900'
                         )}
                       >
                         {line.text}
@@ -63,12 +63,12 @@ export default function TranscriptDrawer({ open, onOpenChange, call }) {
               <h3 className="mb-3 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 Extracted Order Payload
               </h3>
-              <div className="rounded-xl border border-border bg-base-soft p-4">
+              <div className="rounded-xl border border-border bg-slate-50 p-4">
                 <div className="space-y-2">
                   {call.orderPayload.items.map((item, idx) => (
                     <div key={idx} className="flex items-start justify-between gap-3 text-sm">
                       <div>
-                        <span className="text-stone-200">
+                        <span className="text-slate-700">
                           {item.quantity}× {item.name}
                         </span>
                         {item.specialInstructions && (
@@ -86,12 +86,12 @@ export default function TranscriptDrawer({ open, onOpenChange, call }) {
                     </div>
                   ))}
                 </div>
-                <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-stone-100">
+                <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-sm font-semibold text-slate-900">
                   <span>Total</span>
                   <span>{formatCurrency(call.orderPayload.totalAmount)}</span>
                 </div>
               </div>
-              <pre className="scrollbar-thin mt-3 max-h-56 overflow-auto rounded-xl border border-border bg-base-soft p-3 text-[11px] leading-relaxed text-orange-300">
+              <pre className="scrollbar-thin mt-3 max-h-56 overflow-auto rounded-xl border border-border bg-slate-50 p-3 text-[11px] leading-relaxed text-blue-700">
                 <code>{JSON.stringify(call.orderPayload, null, 2)}</code>
               </pre>
             </div>

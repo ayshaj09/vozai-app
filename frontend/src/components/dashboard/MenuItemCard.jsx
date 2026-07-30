@@ -10,12 +10,12 @@ export default function MenuItemCard({ item, onToggleStock, onEdit }) {
       <CardContent className="p-4">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="truncate text-sm font-semibold text-stone-100">{item.name}</h3>
+            <h3 className="truncate text-sm font-semibold text-slate-900">{item.name}</h3>
             <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">{item.description}</p>
           </div>
           <button
             onClick={() => onEdit(item)}
-            className="shrink-0 rounded-md p-1.5 text-muted-foreground hover:bg-white/5 hover:text-white"
+            className="shrink-0 rounded-full p-1.5 text-muted-foreground hover:bg-black/5 hover:text-slate-900"
             title="Edit item"
           >
             <Pencil className="h-3.5 w-3.5" />
@@ -33,7 +33,7 @@ export default function MenuItemCard({ item, onToggleStock, onEdit }) {
         )}
 
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-base font-semibold text-stone-100">{formatCurrency(item.price)}</span>
+          <span className="text-base font-semibold text-slate-900">{formatCurrency(item.price)}</span>
 
           <button
             type="button"
@@ -41,16 +41,16 @@ export default function MenuItemCard({ item, onToggleStock, onEdit }) {
             aria-checked={item.isAvailable}
             onClick={() => onToggleStock(item)}
             className={cn(
-              'flex items-center gap-2 rounded-full border px-1 py-1 pr-2.5 text-xs font-medium transition-colors',
+              'flex items-center gap-2 rounded-full border px-1 py-1 pr-2.5 text-xs font-medium transition-all',
               item.isAvailable
-                ? 'border-accent/30 bg-accent/10 text-accent'
-                : 'border-red-500/30 bg-red-500/10 text-red-400'
+                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 shadow-[0_0_14px_-3px_rgba(16,185,129,0.55)]'
+                : 'border-orange-200 bg-orange-50 text-orange-700 shadow-[0_0_14px_-3px_rgba(251,146,60,0.55)]'
             )}
           >
             <span
               className={cn(
                 'flex h-5 w-9 items-center rounded-full transition-colors',
-                item.isAvailable ? 'bg-accent/40' : 'bg-red-500/30'
+                item.isAvailable ? 'bg-emerald-500/50' : 'bg-orange-500/40'
               )}
             >
               <span

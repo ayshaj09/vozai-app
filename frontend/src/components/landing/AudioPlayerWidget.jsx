@@ -57,7 +57,7 @@ export default function AudioPlayerWidget() {
   const progressRatio = progress / DURATION;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-sm">
+    <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/70 shadow-xl shadow-slate-900/10 backdrop-blur-xl">
       <div className="flex items-center gap-3 border-b border-border p-4">
         <button
           onClick={() => setPlaying((p) => !p)}
@@ -74,7 +74,7 @@ export default function AudioPlayerWidget() {
               return (
                 <span
                   key={i}
-                  className={cn('w-full rounded-full transition-colors', isPlayed ? 'bg-accent' : 'bg-stone-700')}
+                  className={cn('w-full rounded-full transition-colors', isPlayed ? 'bg-accent' : 'bg-slate-200')}
                   style={{ height: `${h * 100}%` }}
                 />
               );
@@ -105,9 +105,9 @@ export default function AudioPlayerWidget() {
                 className={cn(
                   'max-w-[85%] rounded-2xl px-3.5 py-2 text-sm leading-relaxed transition-all',
                   line.role === 'agent'
-                    ? 'rounded-tl-sm border border-border bg-base-soft text-stone-300'
-                    : 'rounded-tr-sm bg-accent/15 text-stone-100',
-                  isActive && 'ring-1 ring-accent/50 text-white'
+                    ? 'rounded-tl-sm border border-border bg-slate-50 text-slate-600'
+                    : 'rounded-tr-sm bg-accent/10 text-slate-900',
+                  isActive && 'ring-1 ring-accent/50 text-slate-900'
                 )}
               >
                 {line.text}

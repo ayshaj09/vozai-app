@@ -31,28 +31,28 @@ export default function Register() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-base px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
-        <Link to="/" className="mb-8 flex items-center justify-center gap-2 text-stone-100">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 text-accent">
+        <Link to="/" className="mb-8 flex items-center justify-center gap-2 text-slate-900">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#e879f9] to-[#c026d3] text-white shadow-md shadow-fuchsia-500/30">
             <Mic className="h-5 w-5" />
           </div>
           <span className="text-lg font-semibold">VOZ AI</span>
         </Link>
 
-        <div className="rounded-2xl border border-border bg-card/60 p-6">
-          <h1 className="text-xl font-semibold text-stone-100">Register your restaurant</h1>
+        <div className="rounded-3xl border border-white/60 bg-white/65 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-xl">
+          <h1 className="text-xl font-semibold text-slate-900">Register your restaurant</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Set up your VOZ AI voice agent in a few minutes.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-400">Your name</label>
+              <label className="text-xs font-medium text-slate-500">Your name</label>
               <Input value={form.name} onChange={update('name')} placeholder="Amara Torres" required />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-400">Restaurant name</label>
+              <label className="text-xs font-medium text-slate-500">Restaurant name</label>
               <Input
                 value={form.restaurantName}
                 onChange={update('restaurantName')}
@@ -61,7 +61,7 @@ export default function Register() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-400">Email</label>
+              <label className="text-xs font-medium text-slate-500">Email</label>
               <Input
                 type="email"
                 value={form.email}
@@ -71,11 +71,11 @@ export default function Register() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-400">Phone</label>
+              <label className="text-xs font-medium text-slate-500">Phone</label>
               <Input value={form.phone} onChange={update('phone')} placeholder="+1 (415) 555-0134" />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-400">Password</label>
+              <label className="text-xs font-medium text-slate-500">Password</label>
               <Input
                 type="password"
                 value={form.password}

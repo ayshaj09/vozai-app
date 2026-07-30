@@ -41,7 +41,7 @@ function SheetContent({ className, children, onClose, side = 'right' }) {
       {onClose && (
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 z-20 rounded-md p-1 text-muted-foreground hover:bg-white/5 hover:text-white"
+          className="absolute right-4 top-4 z-20 rounded-full p-1 text-muted-foreground hover:bg-black/5 hover:text-slate-900"
         >
           <X className="h-4 w-4" />
         </button>
@@ -56,7 +56,7 @@ function SheetHeader({ className, ...props }) {
 }
 
 function SheetTitle({ className, ...props }) {
-  return <h2 className={cn('text-lg font-semibold text-stone-100', className)} {...props} />;
+  return <h2 className={cn('text-lg font-semibold text-slate-900', className)} {...props} />;
 }
 
 export { Sheet, SheetContent, SheetHeader, SheetTitle };

@@ -74,11 +74,11 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, categorie
         <form onSubmit={handleSubmit}>
           <DialogBody className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-400">Name</label>
+              <label className="text-xs font-medium text-slate-500">Name</label>
               <Input value={form.name} onChange={update('name')} placeholder="Margherita Pizza" required />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-stone-400">Description</label>
+              <label className="text-xs font-medium text-slate-500">Description</label>
               <Textarea
                 value={form.description}
                 onChange={update('description')}
@@ -88,7 +88,7 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, categorie
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-stone-400">Price ($)</label>
+                <label className="text-xs font-medium text-slate-500">Price ($)</label>
                 <Input
                   type="number"
                   step="0.01"
@@ -100,7 +100,7 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, categorie
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-stone-400">Category</label>
+                <label className="text-xs font-medium text-slate-500">Category</label>
                 <Input
                   list="menu-category-options"
                   value={form.category}
@@ -118,7 +118,7 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, categorie
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-stone-400">Flavor/variant group (optional)</label>
+                <label className="text-xs font-medium text-slate-500">Flavor/variant group (optional)</label>
                 <Input
                   value={form.variantGroup || ''}
                   onChange={update('variantGroup')}
@@ -126,7 +126,7 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, categorie
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-stone-400">Size (optional)</label>
+                <label className="text-xs font-medium text-slate-500">Size (optional)</label>
                 <Input value={form.size || ''} onChange={update('size')} placeholder="Large" />
               </div>
             </div>
@@ -138,7 +138,7 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, categorie
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-medium text-stone-400">
+                <label className="text-xs font-medium text-slate-500">
                   Modifiers / Add-ons
                 </label>
                 <Button type="button" variant="ghost" size="sm" onClick={addModifier}>
@@ -169,7 +169,7 @@ export default function MenuItemFormDialog({ open, onOpenChange, item, categorie
                     <button
                       type="button"
                       onClick={() => removeModifier(idx)}
-                      className="rounded-md p-2 text-muted-foreground hover:bg-white/5 hover:text-red-400"
+                      className="rounded-md p-2 text-muted-foreground hover:bg-black/5 hover:text-red-400"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

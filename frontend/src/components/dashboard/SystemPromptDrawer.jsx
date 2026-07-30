@@ -47,7 +47,7 @@ export default function SystemPromptDrawer({ open, onOpenChange, items }) {
               {copied ? 'Copied' : 'Copy JSON'}
             </Button>
           </div>
-          <pre className="scrollbar-thin max-h-[70vh] overflow-auto rounded-xl border border-border bg-base-soft p-4 text-xs leading-relaxed text-orange-300">
+          <pre className="scrollbar-thin max-h-[70vh] overflow-auto rounded-xl border border-border bg-slate-50 p-4 text-xs leading-relaxed text-blue-700">
             <code>{json}</code>
           </pre>
         </div>

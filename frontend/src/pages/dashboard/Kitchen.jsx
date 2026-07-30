@@ -36,7 +36,7 @@ export default function Kitchen() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-stone-100">Kitchen Display System</h1>
+        <h1 className="text-xl font-semibold text-slate-900">Kitchen Display System</h1>
         <p className="text-sm text-muted-foreground">
           Orders transcribed by VOZ AI, sorted by stage.
         </p>
@@ -52,13 +52,13 @@ export default function Kitchen() {
         {columns.map((col) => {
           const columnOrders = orders.filter((o) => o.status === col.key);
           return (
-            <div key={col.key} className="flex flex-col gap-3 rounded-2xl border border-border bg-base-soft/50 p-3">
+            <div key={col.key} className="flex flex-col gap-3 rounded-3xl border border-white/60 bg-white/40 p-3 backdrop-blur-xl">
               <div className="flex items-center justify-between px-1">
-                <div className="flex items-center gap-2 text-sm font-medium text-stone-200">
+                <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
                   <col.icon className="h-4 w-4 text-accent" />
                   {col.title}
                 </div>
-                <span className="rounded-full bg-white/5 px-2 py-0.5 text-xs text-muted-foreground">
+                <span className="rounded-full bg-black/5 px-2 py-0.5 text-xs text-muted-foreground">
                   {columnOrders.length}
                 </span>
               </div>

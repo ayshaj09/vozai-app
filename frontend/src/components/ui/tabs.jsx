@@ -15,7 +15,7 @@ function TabsList({ className, children }) {
   return (
     <div
       className={cn(
-        'inline-flex items-center gap-1 rounded-xl border border-border bg-base-soft p-1',
+        'inline-flex items-center gap-1 rounded-full border border-border bg-white p-1',
         className
       )}
     >
@@ -32,10 +32,10 @@ function TabsTrigger({ value, className, children }) {
       type="button"
       onClick={() => ctx?.onValueChange?.(value)}
       className={cn(
-        'rounded-lg px-3.5 py-1.5 text-sm font-medium transition-colors',
+        'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
         isActive
           ? 'bg-accent text-accent-foreground shadow-glow'
-          : 'text-stone-400 hover:text-stone-100',
+          : 'text-slate-500 hover:text-slate-900',
         className
       )}
     >

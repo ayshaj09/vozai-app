@@ -30,7 +30,7 @@ export default function Settings() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-stone-100">AI Settings &amp; Fallback Routing</h1>
+        <h1 className="text-xl font-semibold text-slate-900">AI Settings &amp; Fallback Routing</h1>
         <p className="text-sm text-muted-foreground">
           Control how VOZ AI talks to customers and when it hands off to a human.
         </p>
@@ -39,7 +39,7 @@ export default function Settings() {
       <form onSubmit={handleSave} className="space-y-6">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-sm font-medium text-stone-200">
+            <CardTitle className="flex items-center gap-2 text-sm font-medium text-slate-700">
               <PhoneForwarded className="h-4 w-4 text-accent" />
               Fallback Phone Number
             </CardTitle>
@@ -58,7 +58,7 @@ export default function Settings() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="text-sm font-medium text-stone-200">System Prompt Instructions</CardTitle>
+            <CardTitle className="text-sm font-medium text-slate-700">System Prompt Instructions</CardTitle>
             <CardDescription>
               Custom directives for your restaurant, e.g. "Always ask if they want to add a beverage for $2."
             </CardDescription>

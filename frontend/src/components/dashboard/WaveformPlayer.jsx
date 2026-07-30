@@ -50,7 +50,7 @@ export default function WaveformPlayer({ durationSeconds, seed }) {
   };
 
   return (
-    <div className="rounded-xl border border-border bg-base-soft p-4">
+    <div className="rounded-2xl border border-border bg-white p-4">
       <div className="flex items-center gap-3">
         <button
           onClick={() => setPlaying((p) => !p)}
@@ -69,7 +69,7 @@ export default function WaveformPlayer({ durationSeconds, seed }) {
                   key={i}
                   className={cn(
                     'w-full rounded-full transition-colors',
-                    isPlayed ? 'bg-accent' : 'bg-stone-700',
+                    isPlayed ? 'bg-accent' : 'bg-slate-200',
                     playing && isPlayed && barRatio > progressRatio - 0.02 && 'animate-wave'
                   )}
                   style={{ height: `${h * 100}%` }}
@@ -79,14 +79,14 @@ export default function WaveformPlayer({ durationSeconds, seed }) {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 rounded-lg border border-border bg-base p-0.5">
+        <div className="flex shrink-0 items-center gap-1 rounded-full border border-border bg-base p-0.5">
           {SPEEDS.map((s) => (
             <button
               key={s}
               onClick={() => setSpeed(s)}
               className={cn(
-                'rounded-md px-2 py-1 text-[11px] font-medium transition-colors',
-                speed === s ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-stone-100'
+                'rounded-full px-2 py-1 text-[11px] font-medium transition-colors',
+                speed === s ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-slate-900'
               )}
             >
               {s}x
