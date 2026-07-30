@@ -86,7 +86,7 @@ export default function WaveformPlayer({ durationSeconds, seed }) {
               onClick={() => setSpeed(s)}
               className={cn(
                 'rounded-full px-2 py-1 text-[11px] font-medium transition-colors',
-                speed === s ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-slate-900'
+                speed === s ? 'bg-accent text-accent-foreground' : 'text-muted-foreground hover:text-neutral-900'
               )}
             >
               {s}x

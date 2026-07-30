@@ -40,7 +40,7 @@ function DialogContent({ className, children, onClose }) {
       {onClose && (
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-black/5 hover:text-slate-900"
+          className="absolute right-4 top-4 rounded-full p-1 text-muted-foreground hover:bg-black/5 hover:text-neutral-900"
         >
           <X className="h-4 w-4" />
         </button>
@@ -55,7 +55,7 @@ function DialogHeader({ className, ...props }) {
 }
 
 function DialogTitle({ className, ...props }) {
-  return <h2 className={cn('text-lg font-semibold text-slate-900', className)} {...props} />;
+  return <h2 className={cn('text-lg font-semibold text-neutral-900', className)} {...props} />;
 }
 
 function DialogDescription({ className, ...props }) {

@@ -6,7 +6,7 @@ const statusConfig = {
   transferred: { variant: 'warning', label: 'Transferred' },
   failed: { variant: 'destructive', label: 'Missed' },
   new: { variant: 'success', label: 'New' },
-  preparing: { variant: 'magenta', label: 'Preparing' },
+  preparing: { variant: 'highlight', label: 'Preparing' },
 };
 
 export default function StatusBadge({ status }) {

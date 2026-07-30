@@ -6,28 +6,28 @@ export default {
     extend: {
       colors: {
         base: {
-          DEFAULT: '#F8FAFC',
+          DEFAULT: '#F6F2E7',
           soft: '#FFFFFF',
           raised: '#FFFFFF',
         },
         border: {
-          DEFAULT: '#E1E9F7',
+          DEFAULT: '#E6E0D0',
         },
         accent: {
-          DEFAULT: 'rgb(214 68 239 / 78%)',
-          soft: 'rgb(214 68 239 / 10%)',
+          DEFAULT: '#141414',
+          soft: '#1414140D',
           foreground: '#FFFFFF',
         },
+        highlight: {
+          DEFAULT: '#FFC629',
+          soft: '#FFC62926',
+          foreground: '#141414',
+        },
         muted: {
-          DEFAULT: '#93A2BC',
-          foreground: '#64748B',
+          DEFAULT: '#A19C8C',
+          foreground: '#78735F',
         },
         card: '#FFFFFF',
-        navy: {
-          DEFAULT: '#0A1730',
-          soft: '#12234A',
-          border: '#23366A',
-        },
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -38,7 +38,7 @@ export default {
         '2xl': '1.25rem',
       },
       boxShadow: {
-        glow: '0 0 0 1px rgb(214 68 239 / 24%), 0 0 24px 0 rgb(214 68 239 / 30%)',
+        glow: '0 10px 30px -8px rgb(0 0 0 / 35%)',
       },
       keyframes: {
         'pulse-slow': {
@@ -49,10 +49,21 @@ export default {
           '0%, 100%': { transform: 'scaleY(0.3)' },
           '50%': { transform: 'scaleY(1)' },
         },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-12px)' },
+        },
       },
       animation: {
         'pulse-slow': 'pulse-slow 2.5s ease-in-out infinite',
         wave: 'wave 1s ease-in-out infinite',
+        marquee: 'marquee 28s linear infinite',
+        'marquee-reverse': 'marquee 28s linear infinite reverse',
+        float: 'float 4s ease-in-out infinite',
       },
     },
   },

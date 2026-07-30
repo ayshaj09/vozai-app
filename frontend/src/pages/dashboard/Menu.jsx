@@ -90,7 +90,7 @@ export default function Menu() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Menu &amp; Inventory</h1>
+          <h1 className="text-xl font-semibold text-neutral-900">Menu &amp; Inventory</h1>
           <p className="text-sm text-muted-foreground">
             Toggle stock instantly — changes push straight to the voice agent.
           </p>

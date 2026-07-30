@@ -35,7 +35,7 @@ function TabsTrigger({ value, className, children }) {
         'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
         isActive
           ? 'bg-accent text-accent-foreground shadow-glow'
-          : 'text-slate-500 hover:text-slate-900',
+          : 'text-neutral-500 hover:text-neutral-900',
         className
       )}
     >

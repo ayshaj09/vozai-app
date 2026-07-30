@@ -118,7 +118,7 @@ export default function Overview() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-xl font-semibold text-slate-900">Overview</h1>
+        <h1 className="text-xl font-semibold text-neutral-900">Overview</h1>
         <p className="text-sm text-muted-foreground">Live performance for your voice agent.</p>
       </div>
 
@@ -139,7 +139,7 @@ export default function Overview() {
           icon={DollarSign}
           label="Revenue via AI"
           value={formatCurrency(kpis.revenueGenerated)}
-          tone="green"
+          card="black"
           sparkline={callVolumeSeries.map((d) => d.orders)}
         />
         <KpiCard
@@ -150,13 +150,18 @@ export default function Overview() {
           ringPercent={Math.min(100, Math.round((kpis.avgCallDurationSeconds / 180) * 100))}
           ringCaption="of 3 min target"
         />
-        <KpiCard icon={AlertTriangle} label="Escalation Rate" value={`${kpis.escalationRate.toFixed(1)}%`} tone="pink" />
+        <KpiCard
+          icon={AlertTriangle}
+          label="Escalation Rate"
+          value={`${kpis.escalationRate.toFixed(1)}%`}
+          card="yellow"
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <Card className="rounded-3xl lg:col-span-8">
           <CardHeader>
-            <CardTitle className="text-base text-slate-900">Call volume vs. placed orders</CardTitle>
+            <CardTitle className="text-base text-neutral-900">Call volume vs. placed orders</CardTitle>
             <div className="mt-1 flex items-center gap-4 text-xs text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full" style={{ background: CALLS_COLOR }} />
@@ -184,7 +189,7 @@ export default function Overview() {
 
         <Card className="rounded-3xl lg:col-span-4">
           <CardHeader>
-            <CardTitle className="text-base text-slate-900">Peak calling hours</CardTitle>
+            <CardTitle className="text-base text-neutral-900">Peak calling hours</CardTitle>
           </CardHeader>
           <CardContent className="h-64 p-2 pr-5">
             <ResponsiveContainer width="100%" height="100%">
@@ -203,11 +208,11 @@ export default function Overview() {
       <Card className="rounded-3xl">
         <CardHeader className="flex-row items-center justify-between">
           <div>
-            <CardTitle className="text-base text-slate-900">Recent activity</CardTitle>
+            <CardTitle className="text-base text-neutral-900">Recent activity</CardTitle>
             <p className="mt-0.5 text-xs text-muted-foreground">Live feed of the latest calls</p>
           </div>
-          <span className="flex items-center gap-1.5 text-xs text-accent">
-            <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-accent" />
+          <span className="flex items-center gap-1.5 text-xs font-medium text-emerald-600">
+            <span className="h-1.5 w-1.5 animate-pulse-slow rounded-full bg-emerald-500" />
             Live
           </span>
         </CardHeader>
@@ -227,7 +232,7 @@ export default function Overview() {
                 const orderTotal = totalByCallLogId.get(call.id) || 0;
                 return (
                   <TableRow key={call.id}>
-                    <TableCell className="whitespace-nowrap text-slate-500">
+                    <TableCell className="whitespace-nowrap text-neutral-500">
                       {formatRelativeTime(call.createdAt)}
                     </TableCell>
                     <TableCell className="font-mono text-xs sm:text-sm">{call.customerPhone}</TableCell>

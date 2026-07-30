@@ -7,7 +7,7 @@ const Select = React.forwardRef(({ className, children, ...props }, ref) => (
     <select
       ref={ref}
       className={cn(
-        'flex h-10 w-full appearance-none rounded-xl border border-border bg-white px-3 py-2 pr-9 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:border-accent/50',
+        'flex h-10 w-full appearance-none rounded-xl border border-border bg-white px-3 py-2 pr-9 text-sm text-neutral-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:border-accent/50',
         className
       )}
       {...props}

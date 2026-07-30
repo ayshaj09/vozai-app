@@ -26,22 +26,22 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="w-full max-w-sm">
-        <Link to="/" className="mb-8 flex items-center justify-center gap-2 text-slate-900">
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#e879f9] to-[#c026d3] text-white shadow-md shadow-fuchsia-500/30">
+        <Link to="/" className="mb-8 flex items-center justify-center gap-2 text-neutral-900">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-900 text-highlight">
             <Mic className="h-5 w-5" />
           </div>
           <span className="text-lg font-semibold">VOZ AI</span>
         </Link>
 
-        <div className="rounded-3xl border border-white/60 bg-white/65 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-xl">
-          <h1 className="text-xl font-semibold text-slate-900">Welcome back</h1>
+        <div className="rounded-3xl border border-border bg-white p-6 shadow-xl shadow-neutral-900/5">
+          <h1 className="text-xl font-semibold text-neutral-900">Welcome back</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Sign in to manage your restaurant's voice agent.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">Email</label>
+              <label className="text-xs font-medium text-neutral-500">Email</label>
               <Input
                 type="email"
                 value={email}
@@ -51,7 +51,7 @@ export default function Login() {
               />
             </div>
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-500">Password</label>
+              <label className="text-xs font-medium text-neutral-500">Password</label>
               <Input
                 type="password"
                 value={password}
