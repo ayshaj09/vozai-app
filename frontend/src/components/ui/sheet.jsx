@@ -33,7 +33,7 @@ function SheetContent({ className, children, onClose, side = 'right' }) {
   return (
     <div
       className={cn(
-        'relative z-10 h-full w-full max-w-xl overflow-y-auto border-l border-border bg-base-raised shadow-2xl',
+        'relative z-10 h-full w-full max-w-xl overflow-y-auto border-l border-border bg-cream-raised shadow-2xl',
         side === 'right' && 'animate-in slide-in-from-right',
         className
       )}

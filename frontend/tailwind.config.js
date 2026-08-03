@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: {
+        cream: {
           DEFAULT: '#F6F2E7',
           soft: '#FFFFFF',
           raised: '#FFFFFF',

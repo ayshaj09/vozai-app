@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, PhoneCall, Mic, PhoneCall as PhoneIcon, AlertTriangle, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button.jsx';
 import Navbar from '@/components/landing/Navbar.jsx';
+import FloatingIcons from '@/components/landing/FloatingIcons.jsx';
 import FeatureGrid from '@/components/landing/FeatureGrid.jsx';
+import Faq from '@/components/landing/Faq.jsx';
 import AudioPlayerWidget from '@/components/landing/AudioPlayerWidget.jsx';
 import { useInView } from '@/hooks/useInView.js';
 
@@ -67,6 +69,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen">
+      <FloatingIcons />
       <Navbar />
 
       {/* Hero -- bold black headline with a highlighter-style accent, no
@@ -166,6 +169,8 @@ export default function Landing() {
       <Marquee />
 
       <FeatureGrid />
+
+      <Faq />
 
       <section className="mx-auto max-w-6xl px-4 pb-24 pt-4 sm:px-6">
         <div

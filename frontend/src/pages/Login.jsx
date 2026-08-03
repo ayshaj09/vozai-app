@@ -70,10 +70,6 @@ export default function Login() {
               <ArrowRight className="h-4 w-4" />
             </Button>
           </form>
-
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            Demo credentials are pre-filled — just hit Sign in.
-          </p>
         </div>
 
         <p className="mt-6 text-center text-sm text-muted-foreground">

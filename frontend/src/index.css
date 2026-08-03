@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-base text-neutral-900 antialiased;
+    @apply bg-cream text-neutral-900 antialiased;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     position: relative;
     background-image: radial-gradient(rgba(20, 20, 20, 0.1) 1px, transparent 1px);

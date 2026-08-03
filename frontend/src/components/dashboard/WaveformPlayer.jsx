@@ -79,7 +79,7 @@ export default function WaveformPlayer({ durationSeconds, seed }) {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 rounded-full border border-border bg-base p-0.5">
+        <div className="flex shrink-0 items-center gap-1 rounded-full border border-border bg-cream p-0.5">
           {SPEEDS.map((s) => (
             <button
               key={s}
